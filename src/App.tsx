@@ -11,6 +11,11 @@ export function App() {
   useShortcuts();
   const open = useDialogs((s) => s.open);
   return (
+    <>
+    <div className="narrow-note">
+      <h1>Shapesmith needs a wider screen</h1>
+      <p>This version is designed for desktop browsers. Open it on a computer, or widen this window to at least 900 pixels.</p>
+    </div>
     <div className="app">
       <TopBar />
       <ShapeLibrary />
@@ -30,5 +35,6 @@ export function App() {
       <ToastHost />
       <TooltipLayer />
     </div>
+    </>
   );
 }

@@ -35,7 +35,11 @@ export function ExportDialog() {
     try {
       const blob = await exportBlob(doc, { size, format, transparent });
       const base = (filename.trim() || 'artwork').replace(/[\\/:*?"<>|]+/g, '-').replace(/\.(png|jpe?g)$/i, '');
-      downloadBlob(blob, `${base}.${format === 'png' ? 'png' : 'jpg'}`);
+      const ok = await downloadBlob(blob, `${base}.${format === 'png' ? 'png' : 'jpg'}`);
+      if (!ok) {
+        setError('The image was not saved.');
+        return;
+      }
       useEditor.getState().showToast(`Exported ${base}.${format} (${size} × ${size})`);
       setOpen(null);
     } catch {

@@ -17,7 +17,26 @@ function safeName(name: string) {
   return (name.trim() || 'Untitled').replace(/[\\/:*?"<>|]+/g, '-');
 }
 
-export function downloadBlob(blob: Blob, filename: string) {
+type ClaudeHost = { use: (name: string) => Promise<{ save: (r: { filename: string; data: Blob }) => Promise<unknown> } | null> };
+
+/**
+ * Save a file to the user's computer. Returns false if the user declined or saving is unavailable.
+ * When running inside the claude.ai preview frame (where plain downloads are blocked) this uses
+ * the host's save prompt; everywhere else it is an ordinary browser download.
+ */
+export async function downloadBlob(blob: Blob, filename: string): Promise<boolean> {
+  const host = (window as unknown as { claude?: ClaudeHost }).claude;
+  if (host?.use) {
+    try {
+      const dl = await host.use('downloads');
+      if (dl) {
+        await dl.save({ filename, data: blob });
+        return true;
+      }
+    } catch {
+      return false;
+    }
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -26,6 +45,7 @@ export function downloadBlob(blob: Blob, filename: string) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return true;
 }
 
 export async function saveProject(saveAs: boolean): Promise<boolean> {
@@ -51,7 +71,11 @@ export async function saveProject(saveAs: boolean): Promise<boolean> {
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') return false; // user cancelled
     currentHandle = null;
-    downloadBlob(blob, safeName(s.projectName) + PROJECT_EXT);
+    const ok = await downloadBlob(blob, safeName(s.projectName) + PROJECT_EXT);
+    if (!ok) {
+      useEditor.getState().showToast('Project was not saved.');
+      return false;
+    }
     useEditor.getState().markSaved();
     useEditor.getState().showToast('Project downloaded');
     return true;
