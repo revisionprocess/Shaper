@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- App icon (browser tab / shortcuts).
+- Verified the single-file build works fully offline (no network requests).
+
 ## 0.1.0 (2026-11-29): first working build
 - Project foundation: React + TypeScript + Vite, Zustand state, Zod validation, Vitest tests.
 - 62-shape library (Basic Geometry 16, Construction 18, Symbols 16, Organic 12).
