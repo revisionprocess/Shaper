@@ -42,6 +42,7 @@ src/
   styles/       app.css, with colour and spacing tokens at the top
 tests/          automated tests for the model and editing commands
 docs/           specification, roadmap, changelog
+CLAUDE.md       working rules for Claude sessions
 ```
 
 ### Common customisations
@@ -53,3 +54,8 @@ docs/           specification, roadmap, changelog
 
 See `docs/SPEC.md` for the product specification, `docs/ROADMAP.md` for phases and
 acceptance criteria, and `docs/CHANGELOG.md` for history.
+
+## Checkpoints
+
+Approved milestones are saved as branches named `checkpoint/vX.Y.Z` on GitHub
+(for example `checkpoint/v0.1.0`). On GitHub, use the branch menu to view any checkpoint.
