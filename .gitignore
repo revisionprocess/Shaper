@@ -1,8 +1,4 @@
-node_modules
-dist
-dist-single
-*.log
-.DS_Store
-Shapesmith*.html
-*.zip
-*.tsbuildinfo
+tests/test.html
+tests/__pycache__/
+tests/dl_*/
+tests/*.png
