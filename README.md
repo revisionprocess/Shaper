@@ -15,7 +15,7 @@ and subtract shapes, and export real vector SVG, PNG, JPG or a `.shaper` project
 
 | Version | How |
 |---|---|
-| Web | Open **https://revisionprocess.github.io/blackops/** — nothing to install, no account. |
+| Web | Open **https://revisionprocess.github.io/Shaper/** — nothing to install, no account. |
 | Installable | In Chrome or Edge, open the site and choose **Install** in the address bar. It then works offline. |
 | Offline file | Download `dist/shaper-offline.html` and double-click it. No internet needed. |
 
